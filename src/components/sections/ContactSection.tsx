@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SectionHeader, Button } from "@/components/ui";
+import { SectionHeader } from "@/components/ui";
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -10,10 +10,10 @@ export default function ContactSection() {
     subject: "",
     message: "",
   });
+  const [hoveredSocial, setHoveredSocial] = useState<number | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
     console.log("Form submitted:", formData);
     alert("消息已发送！我会尽快回复您。");
     setFormData({ name: "", email: "", subject: "", message: "" });
@@ -25,9 +25,18 @@ export default function ContactSection() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const socialLinks = [
+    { name: "GitHub", color: "var(--color-primary)", glow: "var(--color-primary-glow)" },
+    { name: "Dribbble", color: "var(--color-secondary)", glow: "var(--color-secondary-glow)" },
+    { name: "LinkedIn", color: "var(--color-accent)", glow: "var(--color-accent-glow)" },
+  ];
+
   return (
-    <section id="contact" className="section-padding">
-      <div className="container-organic">
+    <section id="contact" className="section-padding relative">
+      {/* Background glow */}
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[var(--color-secondary-glow)] rounded-full blur-[150px] opacity-10 pointer-events-none" />
+
+      <div className="container-neon relative z-10">
         <SectionHeader
           title="联系我"
           subtitle="有项目想法或合作意向？欢迎随时联系"
@@ -36,15 +45,21 @@ export default function ContactSection() {
         <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
           {/* Contact Info */}
           <div>
-            <div className="card-organic p-8 h-full">
+            <div className="glass-card p-8 h-full border border-[var(--color-border)]">
               <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-6">
                 联系方式
               </h3>
               <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[var(--color-primary)]/10 flex items-center justify-center flex-shrink-0">
+                <div className="flex items-start gap-4 group">
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300"
+                    style={{
+                      background: 'var(--color-primary-glow)',
+                      border: '1px solid var(--color-primary)'
+                    }}
+                  >
                     <svg
-                      className="w-5 h-5 text-[var(--color-primary)]"
+                      className="w-5 h-5"
+                      style={{ color: 'var(--color-primary)' }}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -70,10 +85,16 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[var(--color-primary)]/10 flex items-center justify-center flex-shrink-0">
+                <div className="flex items-start gap-4 group">
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300"
+                    style={{
+                      background: 'var(--color-secondary-glow)',
+                      border: '1px solid var(--color-secondary)'
+                    }}
+                  >
                     <svg
-                      className="w-5 h-5 text-[var(--color-primary)]"
+                      className="w-5 h-5"
+                      style={{ color: 'var(--color-secondary)' }}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -102,10 +123,16 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[var(--color-primary)]/10 flex items-center justify-center flex-shrink-0">
+                <div className="flex items-start gap-4 group">
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300"
+                    style={{
+                      background: 'var(--color-accent-glow)',
+                      border: '1px solid var(--color-accent)'
+                    }}
+                  >
                     <svg
-                      className="w-5 h-5 text-[var(--color-primary)]"
+                      className="w-5 h-5"
+                      style={{ color: 'var(--color-accent)' }}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -130,18 +157,26 @@ export default function ContactSection() {
               </div>
 
               {/* Social Links */}
-              <div className="mt-8 pt-8 border-t border-[var(--color-sand)]">
+              <div className="mt-8 pt-8 border-t border-[var(--color-border)]">
                 <h4 className="font-medium text-[var(--color-text-primary)] mb-4">
                   社交媒体
                 </h4>
                 <div className="flex gap-3">
-                  {["GitHub", "Dribbble", "LinkedIn"].map((social) => (
+                  {socialLinks.map((social, index) => (
                     <a
-                      key={social}
+                      key={social.name}
                       href="#"
-                      className="px-4 py-2 bg-[var(--color-cream-dark)] rounded-full text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-primary)] hover:text-white transition-all"
+                      className="px-4 py-2 rounded-full text-sm transition-all duration-300 hover:scale-105"
+                      style={{
+                        background: hoveredSocial === index ? social.color : social.glow,
+                        border: `1px solid ${social.color}`,
+                        color: hoveredSocial === index ? 'white' : social.color,
+                        boxShadow: hoveredSocial === index ? `0 0 20px ${social.glow}` : 'none'
+                      }}
+                      onMouseEnter={() => setHoveredSocial(index)}
+                      onMouseLeave={() => setHoveredSocial(null)}
                     >
-                      {social}
+                      {social.name}
                     </a>
                   ))}
                 </div>
@@ -151,7 +186,7 @@ export default function ContactSection() {
 
           {/* Contact Form */}
           <div>
-            <form onSubmit={handleSubmit} className="card-organic p-8">
+            <form onSubmit={handleSubmit} className="glass-card p-8 border border-[var(--color-border)]">
               <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-6">
                 发送消息
               </h3>
@@ -171,7 +206,7 @@ export default function ContactSection() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-[var(--color-sand)] bg-white focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20 outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-dark)] text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20 outline-none transition-all"
                       placeholder="您的姓名"
                     />
                   </div>
@@ -189,7 +224,7 @@ export default function ContactSection() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-xl border border-[var(--color-sand)] bg-white focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20 outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-dark)] text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20 outline-none transition-all"
                       placeholder="your@email.com"
                     />
                   </div>
@@ -208,7 +243,7 @@ export default function ContactSection() {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-[var(--color-sand)] bg-white focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-dark)] text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20 outline-none transition-all"
                     placeholder="项目咨询 / 合作意向 / 其他"
                   />
                 </div>
@@ -226,13 +261,16 @@ export default function ContactSection() {
                     onChange={handleChange}
                     required
                     rows={5}
-                    className="w-full px-4 py-3 rounded-xl border border-[var(--color-sand)] bg-white focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20 outline-none transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-dark)] text-[var(--color-text-primary)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20 outline-none transition-all resize-none"
                     placeholder="请描述您的需求或想法..."
                   />
                 </div>
-                <Button type="submit" variant="primary" className="w-full">
+                <button
+                  type="submit"
+                  className="btn-neon w-full"
+                >
                   发送消息
-                </Button>
+                </button>
               </div>
             </form>
           </div>

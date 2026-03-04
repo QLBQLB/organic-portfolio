@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     const response = NextResponse.json({ success: true });
     response.cookies.set("admin_token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV === "production" && request.headers.get("x-forwarded-proto") === "https",
       sameSite: "lax",
       maxAge: 60 * 60 * 24, // 24 hours
       path: "/",

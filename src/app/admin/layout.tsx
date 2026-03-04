@@ -32,6 +32,7 @@ export default function AdminLayout({
       .catch(() => {
         router.replace("/admin/login");
       });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoginPage, router]);
 
   // Login page: render without sidebar

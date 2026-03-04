@@ -1,4 +1,7 @@
+'use client';
+
 import Link from "next/link";
+import { useState } from "react";
 
 const footerLinks = {
   navigation: [
@@ -8,25 +11,44 @@ const footerLinks = {
     { href: "/ai-news", label: "AI资讯" },
   ],
   social: [
-    { href: "https://github.com", label: "GitHub", icon: "github" },
-    { href: "https://dribbble.com", label: "Dribbble", icon: "dribbble" },
-    { href: "https://linkedin.com", label: "LinkedIn", icon: "linkedin" },
-    { href: "mailto:hello@example.com", label: "Email", icon: "email" },
+    { href: "https://github.com", label: "GitHub", icon: "github", color: "var(--color-primary)" },
+    { href: "https://dribbble.com", label: "Dribbble", icon: "dribbble", color: "var(--color-secondary)" },
+    { href: "https://linkedin.com", label: "LinkedIn", icon: "linkedin", color: "var(--color-accent)" },
+    { href: "mailto:hello@example.com", label: "Email", icon: "email", color: "var(--color-primary)" },
   ],
 };
 
 export default function Footer() {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
   return (
-    <footer className="bg-[var(--background-alt)] border-t border-[var(--color-sand)]">
-      <div className="container-organic section-padding">
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg-dark)]/80 backdrop-blur-lg">
+      <div className="container-neon section-padding">
+        {/* Top glow effect */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[100px] bg-[var(--color-primary-glow)] rounded-full blur-[100px] opacity-30 pointer-events-none" />
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
           {/* Brand */}
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-full bg-[var(--color-primary)] flex items-center justify-center">
+            <div className="flex items-center gap-3 mb-4">
+              <div
+                className="w-10 h-10 rounded-full flex items-center justify-center"
+                style={{
+                  background: 'linear-gradient(135deg, var(--color-primary), var(--color-secondary))',
+                  boxShadow: '0 0 20px var(--color-primary-glow)'
+                }}
+              >
                 <span className="text-white font-bold text-lg">P</span>
               </div>
-              <span className="text-xl font-semibold text-[var(--color-text-primary)]">
+              <span
+                className="text-xl font-semibold"
+                style={{
+                  background: 'linear-gradient(90deg, var(--color-text-primary), var(--color-text-secondary))',
+                  backgroundClip: 'text',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent'
+                }}
+              >
                 Portfolio
               </span>
             </div>
@@ -45,9 +67,10 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors text-sm"
+                    className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors text-sm inline-block relative group"
                   >
                     {link.label}
+                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[var(--color-primary)] transition-all duration-300 group-hover:w-full" />
                   </Link>
                 </li>
               ))}
@@ -57,16 +80,24 @@ export default function Footer() {
           {/* Social */}
           <div>
             <h4 className="text-[var(--color-text-primary)] font-semibold mb-4">
-              联系方式
+              社交媒体
             </h4>
             <div className="flex gap-4">
-              {footerLinks.social.map((link) => (
+              {footerLinks.social.map((link, index) => (
                 <a
                   key={link.label}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-white border border-[var(--color-sand)] flex items-center justify-center text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-all"
+                  className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 hover:scale-110"
+                  style={{
+                    borderColor: link.color,
+                    background: hoveredIndex === index ? link.color : `${link.color}15`,
+                    color: hoveredIndex === index ? 'white' : link.color,
+                    boxShadow: hoveredIndex === index ? `0 0 20px ${link.color}80` : 'none'
+                  }}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
                   aria-label={link.label}
                 >
                   <SocialIcon name={link.icon} />
@@ -77,7 +108,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="mt-12 pt-8 border-t border-[var(--color-sand)]">
+        <div className="mt-12 pt-8 border-t border-[var(--color-border)]">
           <p className="text-center text-[var(--color-text-muted)] text-sm">
             © {new Date().getFullYear()} Portfolio. All rights reserved.
           </p>

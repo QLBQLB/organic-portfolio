@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="organic-bg">
+      <main id="main-content" className="neon-bg">
         <HeroSection />
         <AboutSection />
         <WorksPreviewSection />

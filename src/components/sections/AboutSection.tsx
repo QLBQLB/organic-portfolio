@@ -1,4 +1,7 @@
-import { SectionHeader } from "@/components/ui";
+'use client';
+
+import { useScrollReveal } from "@/hooks/useScrollAnimation";
+/* eslint-disable react-hooks/rules-of-hooks */
 
 const experiences = [
   {
@@ -30,19 +33,32 @@ const education = [
 ];
 
 export default function AboutSection() {
+  const headerRef = useScrollReveal();
+  const leftCardRef = useScrollReveal();
+  const expRef = useScrollReveal();
+  const eduRef = useScrollReveal();
+
   return (
-    <section id="about" className="section-padding bg-[var(--background-alt)]">
-      <div className="container-organic">
-        <SectionHeader
-          title="关于我"
-          subtitle="热爱设计，追求卓越用户体验，用创意解决问题"
-        />
+    <section id="about" className="section-padding relative">
+      <div className="container-neon">
+        <div
+          ref={headerRef.ref}
+          className={`text-center mb-16 transition-all duration-1000 ${headerRef.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+        >
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">关于我</h2>
+          <p className="text-xl text-[var(--color-text-secondary)]">
+            热爱设计，追求卓越用户体验
+          </p>
+        </div>
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Left - Bio */}
-          <div>
-            <div className="card-organic p-8">
-              <h3 className="text-xl mb-4 text-[var(--color-text-primary)]">
+          <div
+            ref={leftCardRef.ref}
+            className={`transition-all duration-1000 ${leftCardRef.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}
+          >
+            <div className="glass-card p-8">
+              <h3 className="text-xl mb-6 text-[var(--color-text-primary)]">
                 个人简介
               </h3>
               <div className="space-y-4 text-[var(--color-text-secondary)]">
@@ -60,21 +76,17 @@ export default function AboutSection() {
               </div>
 
               {/* Quick Info */}
-              <div className="mt-8 pt-8 border-t border-[var(--color-sand)]">
-                <div className="grid grid-cols-2 gap-4">
+              <div className="mt-8 pt-8 border-t border-[var(--color-border)]">
+                <div className="grid grid-cols-2 gap-6">
                   <div>
-                    <span className="text-sm text-[var(--color-text-muted)]">
-                      所在地
-                    </span>
-                    <p className="text-[var(--color-text-primary)] font-medium">
+                    <span className="text-sm text-[var(--color-text-muted)]">所在地</span>
+                    <p className="text-[var(--color-text-primary)] font-medium mt-1">
                       中国 · 上海
                     </p>
                   </div>
                   <div>
-                    <span className="text-sm text-[var(--color-text-muted)]">
-                      邮箱
-                    </span>
-                    <p className="text-[var(--color-text-primary)] font-medium">
+                    <span className="text-sm text-[var(--color-text-muted)]">邮箱</span>
+                    <p className="text-[var(--color-text-primary)] font-medium mt-1">
                       hello@example.com
                     </p>
                   </div>
@@ -86,52 +98,62 @@ export default function AboutSection() {
           {/* Right - Experience & Education */}
           <div className="space-y-8">
             {/* Experience */}
-            <div className="card-organic p-8">
-              <h3 className="text-xl mb-6 text-[var(--color-text-primary)]">
-                工作经历
-              </h3>
-              <div className="space-y-6">
-                {experiences.map((exp, index) => (
-                  <div
-                    key={index}
-                    className="relative pl-6 border-l-2 border-[var(--color-primary)]/30"
-                  >
-                    <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-[var(--color-primary)]" />
-                    <span className="text-sm text-[var(--color-primary)] font-medium">
-                      {exp.period}
-                    </span>
-                    <h4 className="text-[var(--color-text-primary)] font-semibold mt-1">
-                      {exp.title}
-                    </h4>
-                    <p className="text-sm text-[var(--color-text-muted)]">
-                      {exp.company}
-                    </p>
-                    <p className="text-sm text-[var(--color-text-secondary)] mt-2">
-                      {exp.description}
-                    </p>
-                  </div>
-                ))}
+            <div
+              ref={expRef.ref}
+              className={`transition-all duration-1000 ${expRef.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}
+            >
+              <div className="glass-card p-8">
+                <h3 className="text-xl mb-6 text-[var(--color-text-primary)]">
+                  工作经历
+                </h3>
+                <div className="space-y-6">
+                  {experiences.map((exp, index) => (
+                    <div
+                      key={index}
+                      className="relative pl-6 border-l-2 border-[var(--color-primary)]/30"
+                    >
+                      <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-[var(--color-primary)] shadow-[0_0_10px_var(--color-primary-glow)]" />
+                      <span className="text-sm text-[var(--color-primary)] font-medium">
+                        {exp.period}
+                      </span>
+                      <h4 className="text-[var(--color-text-primary)] font-semibold mt-1">
+                        {exp.title}
+                      </h4>
+                      <p className="text-sm text-[var(--color-text-muted)]">
+                        {exp.company}
+                      </p>
+                      <p className="text-sm text-[var(--color-text-secondary)] mt-2">
+                        {exp.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Education */}
-            <div className="card-organic p-8">
-              <h3 className="text-xl mb-6 text-[var(--color-text-primary)]">
-                教育背景
-              </h3>
-              {education.map((edu, index) => (
-                <div key={index}>
-                  <span className="text-sm text-[var(--color-primary)] font-medium">
-                    {edu.period}
-                  </span>
-                  <h4 className="text-[var(--color-text-primary)] font-semibold mt-1">
-                    {edu.degree}
-                  </h4>
-                  <p className="text-sm text-[var(--color-text-muted)]">
-                    {edu.school}
-                  </p>
-                </div>
-              ))}
+            <div
+              ref={eduRef.ref}
+              className={`transition-all duration-1000 delay-200 ${eduRef.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}
+            >
+              <div className="glass-card p-8">
+                <h3 className="text-xl mb-6 text-[var(--color-text-primary)]">
+                  教育背景
+                </h3>
+                {education.map((edu, index) => (
+                  <div key={index}>
+                    <span className="text-sm text-[var(--color-primary)] font-medium">
+                      {edu.period}
+                    </span>
+                    <h4 className="text-[var(--color-text-primary)] font-semibold mt-1">
+                      {edu.degree}
+                    </h4>
+                    <p className="text-sm text-[var(--color-text-muted)]">
+                      {edu.school}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

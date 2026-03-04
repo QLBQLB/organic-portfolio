@@ -53,7 +53,7 @@ export default function AdminDashboard() {
   const statCards = [
     { label: "作品", count: stats.works, href: "/admin/works", color: "var(--color-primary)" },
     { label: "设计技巧", count: stats.designTips, href: "/admin/articles?type=design-tips", color: "var(--color-secondary)" },
-    { label: "AI 资讯", count: stats.aiNews, href: "/admin/articles?type=ai-news", color: "#6B8F5E" },
+    { label: "AI 资讯", count: stats.aiNews, href: "/admin/articles?type=ai-news", color: "var(--color-accent)" },
   ];
 
   return (
